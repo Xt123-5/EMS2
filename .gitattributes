@@ -1,0 +1,8 @@
+# 静态资源目录均为引入的第三方前端库（Bootstrap、ECharts、jQuery 等），
+# 不计入 GitHub 语言统计，避免仓库被误判为 JavaScript 项目
+static/** linguist-vendored
+*.min.js linguist-vendored
+*.min.css linguist-vendored
+
+# 统一换行符处理
+* text=auto
