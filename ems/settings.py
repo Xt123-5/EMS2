@@ -202,6 +202,8 @@ os.makedirs(BASE_DIR / 'logs', exist_ok=True)
 # ============================================================
 # 大模型配置（AI 智能助手）
 # ============================================================
-AI_API_KEY = "REDACTED_KEY"
+# 密钥统一从环境变量读取，禁止把真实 Key 写入仓库
+# Windows 设置方式：setx AI_API_KEY "你的Key"（重新打开终端生效）
+AI_API_KEY = os.environ.get("AI_API_KEY", "")
 AI_BASE_URL = "https://api.siliconflow.cn/v1"
 AI_MODEL = "THUDM/GLM-Z1-9B-0414"

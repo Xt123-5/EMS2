@@ -211,7 +211,7 @@ python manage.py runserver
 
 ## 八、AI 助手说明
 
-- 统一走 OpenAI 兼容的 `/chat/completions` 协议，配置项在 `ems/settings.py`：`AI_API_KEY`、`AI_BASE_URL`、`AI_MODEL`
+- 统一走 OpenAI 兼容的 `/chat/completions` 协议，配置项在 `ems/settings.py`：`AI_BASE_URL`、`AI_MODEL`，密钥 `AI_API_KEY` **从环境变量读取**（`setx AI_API_KEY "你的Key"`，重新打开终端生效），仓库中不保留任何真实 Key
 - 能力：根据岗位信息生成 JD、基于 `Knowledge` 表的制度问答、对薪资数据生成点评、保存多轮对话到 `ChatMessage`、把自然语言问题转成数据查询
 - 若未配置可用 Key，AI 接口会返回错误提示，不影响其他模块使用
 
