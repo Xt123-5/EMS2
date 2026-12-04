@@ -274,3 +274,46 @@ class Order(models.Model):
 
     def __str__(self):
         return self.oid
+
+
+# ============================================================
+# 表名：老板表（Boss）
+# 作用：第20章 Form 上传示例，头像路径手工写入 CharField
+# ============================================================
+class Boss(models.Model):
+    """ 老板 """
+    name = models.CharField(verbose_name="姓名", max_length=32)   # 姓名
+    age = models.IntegerField(verbose_name="年龄")                # 年龄
+    img = models.CharField(verbose_name="头像", max_length=128)   # 头像的相对路径（media/boss/xx.png）
+
+    def __str__(self):
+        return self.name
+
+
+# ============================================================
+# 表名：城市表（City）
+# 作用：第21章 FileField + MEDIA 示例，文件自动保存到 media/city/
+# ============================================================
+class City(models.Model):
+    """ 城市 """
+    name = models.CharField(verbose_name="名称", max_length=32)   # 城市名称
+    count = models.IntegerField(verbose_name="人口")              # 人口数量
+
+    # 本质上数据库也是CharField，自动保存数据。
+    img = models.FileField(verbose_name="Logo", max_length=128, upload_to='city/')
+
+    def __str__(self):
+        return self.name
+
+
+# ============================================================
+# 表名：头像预览表（XX）
+# 作用：第20章 ModelForm 上传 + FileReader 预览示例
+# ============================================================
+class XX(models.Model):
+    """ 头像预览 """
+    title = models.CharField(verbose_name="名称", max_length=32)  # 名称
+    image = models.FileField(verbose_name="头像", upload_to="avatar/")  # 头像文件，自动存到 media/avatar/
+
+    def __str__(self):
+        return self.title

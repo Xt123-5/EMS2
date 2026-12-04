@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+{% load static %}
+
+{% block title %}Highcharts 示例 - HRMS{% endblock %}
+{% block page_title %}Highcharts 示例{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 0;">
+    <div class="panel panel-default">
+        <div class="panel-heading">Highcharts 柱状图（CDN 不可用时自动降级为本地 ECharts）</div>
+        <div class="panel-body">
+            <div id="hcContainer" style="width: 100%;height: 400px;"></div>
+            <p id="renderMode" style="color: #868E96; margin: 10px 0 0;"></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js %}
+<!-- Highcharts 官方 CDN，打不开时页面会自动改用本地 echarts.js 渲染同一份数据 -->
+<script src="http://cdn.highcharts.com.cn/highcharts/highcharts.js"></script>
+<script type="text/javascript">
+    var ECHARTS_JS_URL = "{% static 'js/echarts.min.js' %}";
+
+    $(function () {
+        $.ajax({
+            url: '/chart/bar/',
+            type: "get",
+            dataType: "JSON",
+            success: function (res) {
+                if (!res.status) { return; }
+                var data = res.data;
+                if (typeof Highcharts !== 'undefined') {
+                    renderHighcharts(data);
+                } else {
+                    loadEchartsFallback(data);
+                }
+            }
+        });
+    })
+
+    // CDN 正常：用 Highcharts 渲染
+    function renderHighcharts(data) {
+        $("#renderMode").text("当前渲染引擎：Highcharts");
+        Highcharts.chart('hcContainer', {
+            chart: {type: 'column'},
+            title: {text: '员工业绩阅读汇总信息'},
+            xAxis: {categories: data.x_axis},
+            yAxis: {title: {text: '数量'}},
+            series: data.series_list
+        });
+    }
+
+    // CDN 打不开：动态加载本地 echarts.js，用同一份数据渲染
+    function loadEchartsFallback(data) {
+        var script = document.createElement("script");
+        script.src = ECHARTS_JS_URL;
+        script.onload = function () {
+            $("#renderMode").text("当前渲染引擎：本地 ECharts（Highcharts CDN 不可用）");
+            var myChart = echarts.init(document.getElementById('hcContainer'));
+            myChart.setOption({
+                title: {text: '员工业绩阅读汇总信息', left: 'center'},
+                tooltip: {trigger: 'axis'},
+                legend: {data: data.legend, bottom: 0},
+                xAxis: {type: 'category', data: data.x_axis},
+                yAxis: {type: 'value'},
+                series: data.series_list
+            });
+        };
+        script.onerror = function () {
+            $("#renderMode").text("图表渲染失败：Highcharts CDN 与本地 ECharts 均不可用。");
+        };
+        document.head.appendChild(script);
+    }
+</script>
+{% endblock %}

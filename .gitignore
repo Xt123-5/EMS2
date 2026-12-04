@@ -23,3 +23,9 @@ Thumbs.db
 # local env
 .env
 *.local
+
+# 重复的静态资源副本（模板实际引用 static/js/ 下的文件）
+static/js/js/
+
+# 作业提交模板（本地留存，不入库）
+学号-姓名-模板使用.docx

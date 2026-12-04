@@ -45,11 +45,18 @@ body {
     bottom: 0;
     z-index: 100;
     transition: all 0.3s;
+    /* 上下分区：头部 + 可滚动菜单 + 底部用户卡，菜单再多也不会压住底部信息 */
+    display: flex;
+    flex-direction: column;
+    /* auto 作为兜底：即使 flex 未生效，整个侧边栏也能滚动，保证菜单可点 */
+    overflow-y: auto;
+    overflow-x: hidden;
 }
 
 .sidebar-header {
     padding: 20px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    flex: 0 0 auto;
 }
 
 .sidebar-header h3 {
@@ -66,9 +73,57 @@ body {
 }
 
 .sidebar-menu {
-    padding: 15px 0;
+    padding: 12px 0 16px;
     list-style: none;
     margin: 0;
+    /* 菜单项超出可视高度时在菜单区内滚动 */
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* 滚到边界时不把滚动传给页面，滚轮始终在菜单内生效 */
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.sidebar-menu::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.45);
+}
+
+/* 菜单分类标题 */
+.sidebar-menu .menu-group-title {
+    padding: 14px 20px 6px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.45);
+    list-style: none;
+    cursor: default;
+}
+
+.sidebar-menu .menu-group-title:first-child {
+    padding-top: 4px;
+}
+
+/* 底部用户卡固定，不随菜单滚动 */
+.sidebar-user {
+    flex: 0 0 auto;
+    padding: 10px 20px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.12);
 }
 
 .sidebar-menu li {

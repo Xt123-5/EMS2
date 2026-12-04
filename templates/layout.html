@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}企业员工管理系统{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'plugins/bootstrap-3.4.1/css/bootstrap.min.css' %}">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2026112316">
     {% block css %}{% endblock %}
 </head>
 <body>
@@ -22,10 +22,14 @@
         </div>
         <ul class="sidebar-menu">
             {% if request.is_super_admin or request.is_dept_admin %}
+            <li class="menu-group-title">数据中心</li>
             <li><a href="/dashboard/"><span class="glyphicon glyphicon-dashboard"></span><span>数据统计</span></a></li>
+            <li><a href="/chart/list/"><span class="glyphicon glyphicon-stats"></span><span>ECharts 图表</span></a></li>
+            <li><a href="/chart/highcharts/"><span class="glyphicon glyphicon-signal"></span><span>Highcharts</span></a></li>
             <li><a href="/roles_demo/"><span class="glyphicon glyphicon-eye-open"></span><span>权限演示</span></a></li>
             {% endif %}
 
+            <li class="menu-group-title">人事管理</li>
             {% if request.is_super_admin %}
             <li><a href="/depart/list/"><span class="glyphicon glyphicon-briefcase"></span><span>部门管理</span></a></li>
             {% endif %}
@@ -38,6 +42,7 @@
             <li><a href="/user/list/"><span class="glyphicon glyphicon-user"></span><span>我的档案</span></a></li>
             {% endif %}
 
+            <li class="menu-group-title">日常办公</li>
             {% if request.is_super_admin or request.is_dept_admin or request.is_employee %}
             <li><a href="/attendance/list/"><span class="glyphicon glyphicon-check"></span><span>考勤管理</span></a></li>
             {% endif %}
@@ -55,13 +60,20 @@
 
             <li><a href="/order/list/"><span class="glyphicon glyphicon-shopping-cart"></span><span>订单管理</span></a></li>
 
+            <li class="menu-group-title">文件管理</li>
+            <li><a href="/city/list/"><span class="glyphicon glyphicon-globe"></span><span>城市列表</span></a></li>
+            <li><a href="/upload/form/"><span class="glyphicon glyphicon-open-file"></span><span>Form 上传</span></a></li>
+            <li><a href="/upload/modal/form/"><span class="glyphicon glyphicon-cloud-upload"></span><span>ModalForm 上传</span></a></li>
+            <li><a href="/tt/"><span class="glyphicon glyphicon-picture"></span><span>头像上传</span></a></li>
+
             {% if request.is_super_admin %}
+            <li class="menu-group-title">系统管理</li>
             <li><a href="/admin/list/"><span class="glyphicon glyphicon-cog"></span><span>管理员</span></a></li>
             {% endif %}
         </ul>
 
-        <!-- 用户角色标签 -->
-        <div style="position: absolute; bottom: 20px; left: 20px; right: 20px;">
+        <!-- 用户角色标签（固定在侧边栏底部，不随菜单滚动） -->
+        <div class="sidebar-user">
             <div style="padding: 12px; background: rgba(255,255,255,0.1); border-radius: 8px; font-size: 12px; color: rgba(255,255,255,0.7);">
                 <div style="margin-bottom: 5px;">
                     <span class="glyphicon glyphicon-user"></span>

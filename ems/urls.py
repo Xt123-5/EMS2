@@ -15,6 +15,9 @@ from app01.views import attendance
 from app01.views import salary
 from app01.views import notice
 from app01.views import dashboard
+from app01.views import chart
+from app01.views import upload
+from app01.views import city
 from app01.views import ai
 from app01.views import order
 
@@ -85,6 +88,13 @@ urlpatterns = [
     path('dashboard/salary_trend/', dashboard.salary_trend, name='dashboard_salary'),
     path('dashboard/attendance_stats/', dashboard.attendance_stats, name='dashboard_att'),
 
+    # 数据统计（ECharts 图表）
+    path('chart/list/', chart.chart_list, name='chart_list'),
+    path('chart/bar/', chart.chart_bar, name='chart_bar'),
+    path('chart/pie/', chart.chart_pie, name='chart_pie'),
+    path('chart/line/', chart.chart_line, name='chart_line'),
+    path('chart/highcharts/', chart.highcharts, name='chart_highcharts'),
+
     # 角色权限演示
     path('roles_demo/', dashboard.roles_demo, name='roles_demo'),
     # AI 智能助手
@@ -97,6 +107,18 @@ urlpatterns = [
     path('ai/data_query/', ai.data_query, name='ai_data_query'),
     path('ai/employees/', ai.ai_employees, name='ai_employees'),
     path('ai/months/', ai.ai_months, name='ai_months'),
+    # 城市列表（FileField + MEDIA）
+    path('city/list/', city.city_list, name='city_list'),
+    path('city/add/', city.city_add, name='city_add'),
+
+    # 文件上传（三种方式）
+    path('upload/list/', upload.upload_list, name='upload_list'),
+    path('upload/form/', upload.upload_form, name='upload_form'),
+    path('upload/modal/form/', upload.upload_modal_form, name='upload_modal_form'),
+
+    # 头像预览
+    path('tt/', upload.tt, name='tt'),
+
     # 订单管理
     path('order/list/', order.order_list, name='order_list'),
     path('order/add/', order.order_add, name='order_add'),
