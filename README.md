@@ -28,6 +28,9 @@
 | 公告管理 | 发布公告、置顶切换、按时间排序 | `/notice/list/`、`/notice/<id>/toggle_top/` |
 | 任务管理 | Ajax 无刷新增删改 + 三级工作流 | `/task/list/`、`/task/ajax/` |
 | 数据看板 | ECharts 图表：部门人数、薪资趋势、考勤统计 | `/dashboard/` |
+| 图表可视化 | 柱状/饼图/折线三组示例 + Highcharts 页面（CDN 不可用时自动回退本地 echarts.js） | `/chart/list/`、`/chart/bar/`、`/chart/highcharts/` |
+| 城市管理 | `City` 表 + `FileField`，上传城市 Logo 存 `MEDIA` 并列表展示 | `/city/list/`、`/city/add/` |
+| 文件上传 | 三种上传方式：普通表单、模态框、Ajax 头像预览 | `/upload/list/`、`/upload/form/`、`/tt/` |
 | AI 助手 | 岗位 JD 生成、制度知识问答、薪资点评、多轮对话、自然语言查数 | `/ai/` |
 | 订单管理 | 订单号自动生成、状态流转、详情弹窗 | `/order/list/` |
 | Web 安全 | 点击劫持防护、MIME 嗅探防护、XSS 过滤、Cookie HttpOnly | 见 `ems/settings.py` |
@@ -198,6 +201,9 @@ python manage.py runserver
 | `/notice/*` | 公告发布与置顶 |
 | `/task/*` | 任务列表、Ajax 接口、完成/审批/归档 |
 | `/dashboard/*` | 看板页面与四组图表数据接口 |
+| `/chart/*` | ECharts 柱状/饼/折线示例与 Highcharts 页 |
+| `/city/*` | 城市列表、城市 Logo 上传 |
+| `/upload/*`、`/tt/` | 三种文件上传方式与头像预览 |
 | `/ai/*` | JD 生成、知识问答、薪资点评、对话与查数 |
 | `/order/*` | 订单增删改查与详情 |
 
